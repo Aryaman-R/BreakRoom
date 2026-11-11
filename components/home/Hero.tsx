@@ -21,8 +21,14 @@ export function Hero() {
 
   const words = HEADLINE.split(" ");
 
-  return (
-    <section ref={ref} className="relative pt-10 sm:pt-16 pb-24">
+   return (
+    <>
+      {/* Announcement Banner */}
+      <div className="w-full bg-qh-accent text-white text-center py-3 px-4 text-sm font-medium">
+        Veterans Day Hours: 10:30 AM – 2:00 PM
+      </div>
+
+      <section ref={ref} className="relative pt-10 sm:pt-16 pb-24">
       <div className="container-page grid lg:grid-cols-12 gap-8 lg:gap-14 items-start">
         <div className="lg:col-span-6 relative z-[2]">
           <h1 className="font-display tracking-tighter2 text-qh-ink">
@@ -114,5 +120,6 @@ export function Hero() {
         </motion.div>
       </div>
     </section>
+    </>
   );
 }
