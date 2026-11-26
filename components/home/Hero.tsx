@@ -24,8 +24,8 @@ export function Hero() {
    return (
     <>
       {/* Announcement Banner */}
-      <div className="w-full bg-qh-accent text-white text-center py-3 px-4 text-sm font-medium">
-        Veterans Day Hours: 10:30 AM – 2:00 PM
+      <div className="w-full bg-qh-accent text-white text-center py-3 px-10 text-sm font-medium">
+        Closed from 11/26-11/27 for Thanksgiving
       </div>
 
       <section ref={ref} className="relative pt-10 sm:pt-16 pb-24">
