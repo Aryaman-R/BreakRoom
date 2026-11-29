@@ -23,11 +23,11 @@ export function Hero() {
 
    return (
     <>
-      {/* Announcement Banner */}
+      {/* Announcement Banner
       <div className="w-full bg-qh-accent text-white text-center py-3 px-4 text-sm font-medium">
         Thanksgiving Break: Closed from 11/26-11/27
       </div>
-
+      */}
       <section ref={ref} className="relative pt-10 sm:pt-16 pb-24">
       <div className="container-page grid lg:grid-cols-12 gap-8 lg:gap-14 items-start">
         <div className="lg:col-span-6 relative z-[2]">
