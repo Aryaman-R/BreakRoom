@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import clsx from "clsx";
 
@@ -34,6 +35,9 @@ export function PhotoGallery({
   const closeRef = useRef<HTMLButtonElement>(null);
   // The tile that opened the lightbox, so we can restore focus on close.
   const openerRef = useRef<HTMLElement | null>(null);
+  // Portal target only exists client-side.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const open = useCallback((i: number, el: HTMLElement) => {
     openerRef.current = el;
@@ -115,6 +119,9 @@ export function PhotoGallery({
         ))}
       </ul>
 
+      {/* Portaled to <body> so the lightbox escapes <main>'s stacking context
+          (relative z-[2]) and isn't painted under the footer / nav. */}
+      {mounted && createPortal(
       <AnimatePresence>
         {active !== null && (
           <motion.div
@@ -167,7 +174,9 @@ export function PhotoGallery({
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </>
   );
 }

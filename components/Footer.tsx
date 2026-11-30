@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 
 const HOURS = [
   ["Monday - Friday", "9:30 AM – 3:30 PM"],
@@ -25,7 +22,6 @@ export function Footer() {
             Coffee and boba by day, comfort food and gatherings by night.
             Come hungry.
           </p>
-          <Newsletter />
         </div>
 
         <div>
@@ -73,40 +69,3 @@ export function Footer() {
   );
 }
 
-function Newsletter() {
-  const [email, setEmail] = useState("");
-  const [done, setDone] = useState(false);
-
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        // TODO(backend): POST to /api/newsletter
-        setDone(true);
-        setEmail("");
-      }}
-      className="mt-6 max-w-md"
-    >
-      <label htmlFor="newsletter-email" className="text-sm text-qh-ink-soft block mb-2">
-        Slow newsletter — once a month, no noise.
-      </label>
-      <div className="flex flex-col sm:flex-row gap-2">
-        <input
-          id="newsletter-email"
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@inbox.com"
-          className="flex-1 min-w-0 rounded-full border border-qh-line bg-qh-bg px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-qh-accent"
-        />
-        <button
-          type="submit"
-          className="w-full sm:w-auto shrink-0 rounded-full bg-qh-ink text-qh-bg px-5 py-2.5 text-sm font-medium hover:bg-qh-accent transition-colors"
-        >
-          {done ? "Thanks ✓" : "Subscribe"}
-        </button>
-      </div>
-    </form>
-  );
-}
